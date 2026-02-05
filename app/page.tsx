@@ -13,6 +13,34 @@ export default function KiwiLanding() {
     "Understand the group chat.",
     "No more cringe conversations."
   ];
+const handleStartYapping = async () => {
+  try {
+    const token = localStorage.getItem("token"); 
+    if (!token) {
+      router.push("/auth");
+      return;
+    }
+    console.log(token)
+    const res = await fetch(
+      "http://localhost:8000/api/v1/user/chat",
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    console.log(res.ok)
+    if (res.ok) {
+      router.push("/chat");
+    } else {
+      router.push("/auth");
+    }
+  } catch (error) {
+    router.push("/auth");
+  }
+};
 
   useEffect(() => {
     const handleType = () => {
@@ -69,9 +97,7 @@ export default function KiwiLanding() {
         </div>
 
         <button className="bg-[var(--kiwi)] text-black px-10 py-4 rounded font-bold uppercase tracking-tighter hover:scale-105 hover:bg-white transition-all shadow-[0_0_20px_rgba(212,255,53,0.4)]"
-         onClick={()=>{
-            router.push('/auth')
-         }}
+         onClick={handleStartYapping}
         >
           Start Yapping
         </button>
